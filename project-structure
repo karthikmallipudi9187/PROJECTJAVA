@@ -1,0 +1,30 @@
+CineBook/
+│
+├── pom.xml
+├── Dockerfile
+├── Jenkinsfile
+│
+└── src/
+    └── main/
+        ├── java/
+        │   └── com/
+        │       └── cinebook/
+        │           ├── CineBookApplication.java
+        │           ├── controller/
+        │           │   └── BookingController.java
+        │           ├── model/
+        │           │   ├── Movie.java
+        │           │   └── Booking.java
+        │           └── service/
+        │               └── MovieService.java
+        │
+        └── resources/
+            ├── application.properties
+            ├── templates/
+            │   ├── index.html
+            │   ├── movie.html
+            │   └── confirmation.html
+            └── static/
+                ├── css/
+                │   └── style.css
+                └── js/
