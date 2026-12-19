@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${movie.title() + ' | CineBook'}">Movie Details</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header class="navbar">
+    <a class="logo" href="/">CineBook<span>.</span></a>
+    <nav><a href="/">Home</a><a href="/#movies">Movies</a></nav>
+    <span class="nav-tag">BOOK YOUR SEATS</span>
+</header>
+
+<main class="container details-container">
+    <a href="/" class="back-link">← Back to movies</a>
+
+    <section class="movie-details">
+        <img class="details-poster"
+             th:src="${movie.posterUrl()}"
+             th:alt="${movie.title()}">
+
+        <div class="details-content">
+            <p class="eyebrow">NOW SHOWING</p>
+            <h1 th:text="${movie.title()}">Movie Title</h1>
+
+            <div class="details-meta">
+                <span th:text="${movie.language()}">Language</span>
+                <span th:text="${movie.genre()}">Genre</span>
+                <span th:text="${movie.duration()}">Duration</span>
+                <span th:text="${'★ ' + movie.rating()}">Rating</span>
+            </div>
+
+            <p class="description" th:text="${movie.description()}">
+                Movie description
+            </p>
+
+            <h3>Select Theatre</h3>
+            <select id="theatre" class="booking-select">
+                <option value="PVR Cinemas - Forum Mall">PVR Cinemas · Forum Mall</option>
+                <option value="INOX - City Centre">INOX · City Centre</option>
+                <option value="Cinepolis - Central Mall">Cinepolis · Central Mall</option>
+            </select>
+
+            <h3>Select Show Time</h3>
+            <div class="showtimes">
+                <button type="button" class="time-btn selected">10:30 AM</button>
+                <button type="button" class="time-btn">1:45 PM</button>
+                <button type="button" class="time-btn">6:15 PM</button>
+                <button type="button" class="time-btn">9:30 PM</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="seat-section">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">CHOOSE YOUR EXPERIENCE</p>
+                <h2>Select Your Seats</h2>
+            </div>
+            <p class="seat-price">₹220 <span>/ seat</span></p>
+        </div>
+
+        <div class="seat-legend">
+            <span><i class="legend-box available"></i> Available</span>
+            <span><i class="legend-box selected-seat"></i> Selected</span>
+            <span><i class="legend-box booked"></i> Booked</span>
+        </div>
+
+        <div class="screen">SCREEN THIS WAY</div>
+
+        <div id="seatMap" class="seat-map"></div>
+
+        <div class="booking-summary">
+            <div>
+                <p>Selected seats</p>
+                <strong id="selectedSeats">None</strong>
+            </div>
+            <div>
+                <p>Total amount</p>
+                <strong id="totalAmount">₹0</strong>
+            </div>
+        </div>
+
+        <form action="/book" method="post" id="bookingForm">
+            <input type="hidden" name="movieId" th:value="${movie.id()}">
+            <input type="hidden" name="theatre" id="theatreInput">
+            <input type="hidden" name="showTime" id="showTimeInput">
+            <input type="hidden" name="seats" id="seatsInput">
+
+            <div class="customer-fields">
+                <input type="text" name="customerName"
+                       placeholder="Your full name" required>
+                <input type="email" name="email"
+                       placeholder="Your email address" required>
+            </div>
+
+            <button type="submit" class="primary-btn full-btn">
+                Confirm Booking
+            </button>
+        </form>
+    </section>
+</main>
+
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

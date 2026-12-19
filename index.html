@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineBook | Book Movie Tickets</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header class="navbar">
+    <a class="logo" href="/">CineBook<span>.</span></a>
+    <nav>
+        <a href="/">Home</a>
+        <a href="#movies">Movies</a>
+    </nav>
+    <span class="nav-tag">MOVIE TICKETS</span>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <p class="eyebrow">YOUR CINEMA EXPERIENCE STARTS HERE</p>
+        <h1>Big screens.<br><span>Big experiences.</span></h1>
+        <p>Discover movies, choose your seats and book your next cinema experience.</p>
+        <a href="#movies" class="primary-btn">Explore Movies</a>
+    </div>
+</section>
+
+<main class="container" id="movies">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">NOW SHOWING</p>
+            <h2>Popular Movies</h2>
+        </div>
+        <select id="languageFilter" class="filter-select">
+            <option value="All">All Languages</option>
+            <option value="Telugu">Telugu</option>
+            <option value="English">English</option>
+            <option value="Hindi">Hindi</option>
+            <option value="Tamil">Tamil</option>
+        </select>
+    </div>
+
+    <div class="movie-grid">
+        <article class="movie-card" th:each="movie : ${movies}"
+                 th:attr="data-language=${movie.language()}">
+            <a th:href="@{/movie/{id}(id=${movie.id()})}">
+                <img class="movie-poster"
+                     th:src="${movie.posterUrl()}"
+                     th:alt="${movie.title()}">
+            </a>
+
+            <div class="movie-info">
+                <div class="movie-title-row">
+                    <h3 th:text="${movie.title()}">Movie title</h3>
+                    <span class="rating" th:text="${'★ ' + movie.rating()}">★ 8.5</span>
+                </div>
+
+                <p th:text="${movie.genre()}">Genre</p>
+                <div class="movie-meta">
+                    <span th:text="${movie.language()}">Language</span>
+                    <span th:text="${movie.duration()}">Duration</span>
+                </div>
+
+                <a class="book-btn"
+                   th:href="@{/movie/{id}(id=${movie.id()})}">
+                    Book Tickets
+                </a>
+            </div>
+        </article>
+    </div>
+</main>
+
+<footer>
+    <p>© 2026 CineBook. Your movie, your moment.</p>
+</footer>
+
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

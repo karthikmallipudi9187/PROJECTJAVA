@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmed | CineBook</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header class="navbar">
+    <a class="logo" href="/">CineBook<span>.</span></a>
+    <a href="/" class="nav-tag">HOME</a>
+</header>
+
+<main class="confirmation-wrapper">
+    <section class="confirmation-card">
+        <div class="success-icon">✓</div>
+        <p class="eyebrow">CINEBOOK BOOKING</p>
+        <h1>Booking Confirmed!</h1>
+        <p class="confirmation-message">
+            Thank you for booking with CineBook. Enjoy your movie!
+        </p>
+
+        <div class="booking-reference">
+            <span>BOOKING REFERENCE</span>
+            <strong th:text="${booking.bookingId()}">CB123456</strong>
+        </div>
+
+        <div class="ticket-details">
+            <div><span>Movie</span><strong th:text="${booking.movieTitle()}"></strong></div>
+            <div><span>Name</span><strong th:text="${booking.customerName()}"></strong></div>
+            <div><span>Email</span><strong th:text="${booking.email()}"></strong></div>
+            <div><span>Theatre</span><strong th:text="${booking.theatre()}"></strong></div>
+            <div><span>Show Time</span><strong th:text="${booking.showTime()}"></strong></div>
+            <div><span>Seats</span><strong th:text="${#strings.listJoin(booking.seats(), ', ')}"></strong></div>
+            <div class="total-row">
+                <span>Total Amount</span>
+                <strong th:text="${'₹' + booking.totalAmount()}"></strong>
+            </div>
+        </div>
+
+        <p class="demo-note">
+            Demo project only — no actual payment has been processed.
+        </p>
+
+        <a href="/" class="primary-btn full-btn">Book Another Movie</a>
+    </section>
+</main>
+
+</body>
+</html>
